@@ -44,6 +44,22 @@ Before a student can make a payment, their bill must be prepared from the fee sc
 
 ---
 
+## Recording Student Arrears
+
+sERP carries a student's prior-term outstanding balance forward automatically as part of the normal billing flow. The tool below exists for cases that fall outside that flow — initial setup/migration, and correcting a figure that's wrong — not for routine use.
+
+!!! warning
+    This is a direct override: it records a new arrears figure without validating it against the student's actual billing/payment history, and a later entry simply supersedes an earlier one rather than updating it in place. Access is restricted to super-admin accounts, and every overwrite of an existing figure is logged.
+
+1. Go to **Settings → General Settings → Record Student Arrears**
+2. Select a class and click **List Students**
+3. Enter each student's arrears figure for the previous term. Students who already have a figure recorded for that period are highlighted, showing the existing amount — only overwrite these if you're certain the existing figure is wrong
+4. Click **Record Class Arrears** to save
+
+Changes take effect immediately and appear as that student's carried-forward balance the next time a bill is prepared for the current term.
+
+---
+
 ## Recording Payments
 
 1. Go to **Finance → Collect Payment** (or search for a student)
