@@ -103,7 +103,22 @@ Add all classes your school currently runs.
 
 ---
 
-## 9. Add Staff Departments
+## 9. Import Existing Student Records
+
+If you're migrating from another system or a spreadsheet of existing enrollment records, sERP has a bulk importer that reads a spreadsheet and creates the student records directly, rather than requiring them to be entered one at a time. This is a good next step once your classes are set up (see above), since each imported student is matched to an existing class by name.
+
+Navigate to `/tools/importer` on your sERP installation (administrator access required) to open the importer.
+
+1. **Upload**: choose a spreadsheet file (`.xlsx`, `.xls`, `.csv`, or `.ods`, up to 20 MB). The first row must be a header row with column names.
+2. **Map columns**: match each sERP field to the corresponding column in your file. sERP tries to auto-match columns by name, but you should review and correct the mapping before proceeding. Required fields: **Student ID**, **Surname**, **First Name**, **Date of Birth**, **Gender**, and **Class** (matched to an existing class by name; rows whose class can't be found are reported as failures rather than imported). All other fields (other names, address, parent/guardian details, and so on) are optional.
+3. **Run Import**: sERP processes each row, normalizing dates (including Excel's own date format), gender, and phone numbers automatically. When it's done, you'll see how many students were imported successfully and how many rows failed, each with a reason (for example, an unrecognized date or a class name that doesn't match). Failed rows can be downloaded as a CSV so you can fix and re-upload just those.
+
+!!! tip
+    A row that fails isn't retried automatically — correct the issue in your source spreadsheet (or the downloaded failed-rows CSV) and re-upload just those rows.
+
+---
+
+## 10. Add Staff Departments
 
 Group your staff into departments before adding staff records.
 
@@ -112,7 +127,7 @@ Group your staff into departments before adding staff records.
 
 ---
 
-## 10. Add Staff Designations
+## 11. Add Staff Designations
 
 Staff designations represent job titles or grades (e.g. Head Teacher, Class Teacher, Accountant).
 
@@ -122,7 +137,7 @@ Staff designations represent job titles or grades (e.g. Head Teacher, Class Teac
 
 ---
 
-## 11. Add Fee Items
+## 12. Add Fee Items
 
 Fee items are the billable line items on student invoices (e.g. Tuition, PTA Levy, Exam Fees).
 
@@ -132,7 +147,7 @@ Fee items are the billable line items on student invoices (e.g. Tuition, PTA Lev
 
 ---
 
-## 12. Configure SMS
+## 13. Configure SMS
 
 sERP uses an SMS gateway to send automated and bulk messages. Configure the gateway before enabling any automated SMS features.
 
