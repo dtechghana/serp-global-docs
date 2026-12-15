@@ -71,6 +71,7 @@ nav:
     - Library: modules/library.md
     - Canteen: modules/canteen.md
     - Transport: modules/transport.md
+    - Drop-off & Pickup Management: modules/pickup.md
     - Portals & Self-Service: modules/portals.md
   - Country Guides:
     - Overview: country-guides/index.md
